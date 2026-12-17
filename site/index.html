@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhishGuard: is this link phishing?</title>
+<meta name="description" content="A phishing-URL model that runs entirely in your browser. Paste a link to see its score and why.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>PhishGuard</h1>
+    <p class="lede">Paste a link to see whether it looks like phishing, and why. The model runs in this page: nothing you type is sent anywhere.</p>
+  </header>
+
+  <form id="form" class="card" autocomplete="off">
+    <label for="url">Link to check</label>
+    <div class="row">
+      <input id="url" name="url" type="text" inputmode="url" spellcheck="false" placeholder="https://example.com/login" required>
+      <button type="submit">Check</button>
+    </div>
+  </form>
+
+  <section id="result" class="card result" hidden aria-live="polite">
+    <p class="verdict" id="verdict"></p>
+    <div class="meter" aria-hidden="true"><i id="bar"></i><span id="mark"></span></div>
+    <p class="score" id="score"></p>
+    <p class="canon">Checked as <code id="canon"></code></p>
+    <div id="why-wrap">
+      <h2>Biggest reasons</h2>
+      <p class="hint">Pieces of the address the model learned from 400,000 examples. Red pushes towards phishing, green towards safe.</p>
+      <ol id="why"></ol>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Try these</h2>
+    <p class="hint">Real addresses from the test set: phishing first reported in late 2026, after the model was trained, and normal pages from sites it never saw. They are shown as text, not links. Don't open the phishing ones.</p>
+    <div class="examples">
+      <div>
+        <h3>Phishing it catches</h3>
+        <ul id="ex-caught"></ul>
+      </div>
+      <div>
+        <h3>Phishing it misses</h3>
+        <ul id="ex-missed"></ul>
+      </div>
+      <div>
+        <h3>Normal pages</h3>
+        <ul id="ex-safe"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>How good is it?</h2>
+    <p>On phishing reported after training ended, it catches <b>85%</b> while flagging <b>0.7%</b> of normal links. Popular sites like WhatsApp Web are on a short allowlist, because phishing copies their names so often the model distrusts them. It only looks at the address, so a phishing page on a clean address gets through. Full results, method and limitations are in the <a href="https://github.com/esuhail/phishguard">GitHub repo</a>, which also has the Chrome extension that checks every link on a page before you click.</p>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
