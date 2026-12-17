@@ -7,6 +7,9 @@ you visit or check is sent anywhere, so there is no server, no API key and no ra
 It looks only at the URL (no page download), so it can score every link on a page
 before you click: about **0.1 ms per URL** in JavaScript.
 
+**Try it:** [esuhail.github.io/phishguard](https://esuhail.github.io/phishguard/) runs the same model in a web page:
+paste a link to see its risk and which parts of the address drove the score.
+
 ## Results
 
 Tested on phishing URLs first reported **after** the training data ends
@@ -91,7 +94,9 @@ LogisticRegression ─► int8 weights ─────► model.bin (256 KB) + a
 
 - **URL only.** A phishing page on a clean-looking URL, or on an allowlisted site (a form on
   `sites.google.com`), is not caught. Page content and visual similarity would need a different model.
-- **One phishing feed.** OpenPhish has its own collection biases; recall on other feeds may differ.
+- **One phishing feed, with label noise.** OpenPhish has its own collection biases, and some of its
+  "phishing" entries are harmless student UI clones (a "Netflix clone" on github.io). The model learns
+  to flag those too.
 - **Benign data leans technical** (awesome lists link to docs, tools and blogs). Banking and
   shopping deep links are under-represented, so false positives there may be higher than measured.
 - **The model ages.** Phishing changes; it should be retrained on a recent feed every few months.
