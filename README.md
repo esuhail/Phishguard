@@ -10,6 +10,8 @@ before you click: about **0.1 ms per URL** in JavaScript.
 **Try it:** [esuhail.github.io/Phishguard](https://esuhail.github.io/Phishguard/) runs the same model in a web page:
 paste a link to see its risk and which parts of the address drove the score.
 
+<img src="docs/demo.png" alt="The demo page flagging a workers.dev link as phishing" width="600">
+
 ## Results
 
 Tested on phishing URLs first reported **after** the training data ends
