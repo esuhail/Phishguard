@@ -26,6 +26,12 @@ def canonical(url: str) -> str:
     parts = urlsplit(url)
     scheme = parts.scheme.lower()
     host = (parts.hostname or "").lower().rstrip(".")
+    # Browsers hand us internationalised hosts in punycode (xn--...), so do the same
+    # here; the JS side then sees identical strings.
+    try:
+        host = host.encode("idna").decode("ascii")
+    except UnicodeError:
+        pass
     port = parts.port
     netloc = host
     if parts.username:
