@@ -1,0 +1,66 @@
+{
+  "data": {
+    "train": 408350,
+    "val": 66986,
+    "test": 72330,
+    "test_phish": 43325,
+    "test_phish_new_hosts": 42990,
+    "target_val_fpr": 0.01
+  },
+  "results": [
+    {
+      "model": "baseline (logreg, 20 hand features)",
+      "roc_auc": 0.9487,
+      "pr_auc": 0.9686,
+      "recall": 0.6492,
+      "recall_new_hosts": 0.6499,
+      "fpr": 0.0107,
+      "fpr_top10k_sites": 0.0005
+    },
+    {
+      "model": "lightgbm (20 hand features)",
+      "roc_auc": 0.9603,
+      "pr_auc": 0.9773,
+      "recall": 0.7423,
+      "recall_new_hosts": 0.7427,
+      "fpr": 0.0098,
+      "fpr_top10k_sites": 0.0009
+    },
+    {
+      "model": "hashed n-grams (logreg C=0.1, int8, ships)",
+      "roc_auc": 0.9863,
+      "pr_auc": 0.9919,
+      "recall": 0.8516,
+      "recall_new_hosts": 0.8515,
+      "fpr": 0.0074,
+      "fpr_top10k_sites": 0.0013
+    },
+    {
+      "model": "hashed n-grams, RANDOM split (leaky, for comparison)",
+      "roc_auc": 0.9911,
+      "pr_auc": 0.9955,
+      "recall": 0.8996,
+      "recall_new_hosts": null,
+      "fpr": 0.0097,
+      "fpr_top10k_sites": null
+    },
+    {
+      "model": "hashed n-grams + top-1k allowlist (ships)",
+      "recall": 0.8519,
+      "fpr": 0.0069,
+      "fpr_top10k_sites": 0.0008,
+      "allowlist_sites": 818,
+      "phish_missed_because_allowlisted": 0,
+      "top10k_still_flagged": [
+        "https://telegram.im",
+        "https://fg-50k-cash-transfer.blogspot.com",
+        "http://hotspot.info",
+        "https://caixadirectaonline.cgd.pt",
+        "http://st04.bridalgown.work",
+        "https://tavvkkj.xyz",
+        "https://qm.qmxzvk.top",
+        "http://st01.bridalgown.work"
+      ]
+    }
+  ]
+}
