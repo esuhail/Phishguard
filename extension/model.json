@@ -1,0 +1,12 @@
+{
+  "dim": 262144,
+  "ngrams": [
+    3,
+    4,
+    5
+  ],
+  "scale": 0.018125385205032145,
+  "bias": 1.5529902489494507,
+  "threshold": 2.5317610500211867,
+  "trained_on": "OpenPhish feed history before 2026-06-01 + curated links + CrUX origins"
+}

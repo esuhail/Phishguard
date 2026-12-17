@@ -1,0 +1,11 @@
+a.phishguard-risky { outline: 2px dashed #d93a75 !important; outline-offset: 2px !important; }
+a.phishguard-risky::after { content: " \26A0"; color: #d93a75; font-weight: 700; }
+.phishguard-sheet { position: fixed; inset: 0; z-index: 2147483647; display: grid; place-items: center; padding: 20px; background: rgba(15, 26, 61, 0.55); font: 16px/1.4 system-ui, sans-serif; }
+.phishguard-card { max-width: 420px; padding: 24px; border-radius: 18px; background: #fff; color: #1b2a5c; box-shadow: 0 8px 0 #1b2a5c; border: 3px solid #1b2a5c; }
+.phishguard-card h2 { margin: 0 0 8px; font-size: 22px; }
+.phishguard-actions { display: flex; gap: 10px; margin-top: 16px; }
+.phishguard-actions button { flex: 1; min-height: 46px; border-radius: 999px; border: 3px solid #1b2a5c; font: 700 16px system-ui, sans-serif; cursor: pointer; }
+.phishguard-safe { background: #ffd23f; color: #1b2a5c; }
+.phishguard-risk { background: #fff; color: #1b2a5c; }
+.phishguard-banner { position: fixed; left: 12px; right: 12px; top: 12px; z-index: 2147483646; padding: 12px 16px; border-radius: 14px; background: #d93a75; color: #fff; font: 15px/1.4 system-ui, sans-serif; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.phishguard-dismiss { margin-left: auto; border: 2px solid #fff; background: transparent; color: #fff; border-radius: 999px; padding: 4px 12px; cursor: pointer; font: 700 14px system-ui, sans-serif; }
