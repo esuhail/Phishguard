@@ -7,7 +7,7 @@ you visit or check is sent anywhere, so there is no server, no API key and no ra
 It looks only at the URL (no page download), so it can score every link on a page
 before you click: about **0.1 ms per URL** in JavaScript.
 
-**Try it:** [esuhail.github.io/phishguard](https://esuhail.github.io/phishguard/) runs the same model in a web page:
+**Try it:** [esuhail.github.io/Phishguard](https://esuhail.github.io/Phishguard/) runs the same model in a web page:
 paste a link to see its risk and which parts of the address drove the score.
 
 ## Results
